@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Travels | Explore the World</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8fc;
+            color: #172b4d;
+        }
+
+        header {
+            background: #073b74;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #55d6ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            height: 450px;
+            background:
+            linear-gradient(#001d3dcc, #001d3dcc),
+            url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 14px 30px;
+            border: none;
+            background: #00bfff;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px #00000015;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            padding: 15px;
+        }
+
+        .booking {
+            background: #dceeff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .booking input, .booking select {
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .booking button {
+            padding: 12px 25px;
+            background: #073b74;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #073b74;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>✈ Blue Travels</h2>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#booking">Booking</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Explore The World</h1>
+        <p>Your journey begins with Blue Travels.</p>
+        <button onclick="document.getElementById('booking').scrollIntoView()">
+            Book Your Trip
+        </button>
+    </section>
+
+    <section class="section" id="destinations">
+        <h2>Popular Destinations</h2>
+
+        <div class="destinations">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600">
+                <h3>India</h3>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600">
+                <h3>Switzerland</h3>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600">
+                <h3>Dubai</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <h2>Book Your Journey</h2>
+
+        <form onsubmit="bookTrip(event)">
+            <input type="text" placeholder="Your Name" required>
+
+            <select required>
+                <option value="">Select Destination</option>
+                <option>India</option>
+                <option>Switzerland</option>
+                <option>Dubai</option>
+            </select>
+
+            <input type="date" required>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 Blue Travels | Explore Without Limits</p>
+        <p>Contact: bluetravels@example.com</p>
+    </footer>
+
+    <script>
+        function bookTrip(event) {
+            event.preventDefault();
+            alert("Your sample booking request has been submitted!");
+        }
+    </script>
+
+</body>
+</html>
